@@ -55,9 +55,16 @@ ai-chart-backend/
 
 ## 快速开始
 
-### 1. 安装依赖
+### 1. 创建虚拟环境并安装依赖
 
 ```bash
+# 使用 Python 3.12 创建虚拟环境（系统默认 3.14 兼容性不佳）
+python3.12 -m venv .venv
+
+# 激活虚拟环境
+source .venv/bin/activate
+
+# 安装依赖
 pip install -r requirements.txt
 ```
 
@@ -69,7 +76,39 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-### 3. 启动服务
+### 3. 启动前置服务
+
+#### Ollama（大模型推理）
+
+```bash
+# 安装
+brew install ollama
+
+# 启动服务
+ollama serve
+
+# 首次拉取模型（模型名称需与 .env 中 OLLAMA_MODEL 一致）
+ollama pull qwen2.5:7b
+
+# 验证已下载的模型
+ollama list
+```
+
+#### Redis（缓存服务）
+
+```bash
+# 安装
+brew install redis
+
+# 启动服务（后台运行）
+brew services start redis
+
+# 验证是否运行
+redis-cli ping
+# 返回 PONG 表示正常
+```
+
+### 4. 启动后端服务
 
 ```bash
 uvicorn app.main:app --reload
