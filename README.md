@@ -18,6 +18,65 @@ AI 流水对话 - 后端
 2. **对话上下文记忆**：通过向量数据库实现内容向量化缓存
 3. **大模型调用**：使用 Ollama 调用大模型
 
+## 技术选型
+
+| 组件 | 选型 | 说明 |
+|------|------|------|
+| Web 框架 | FastAPI | 异步支持、SSE 友好 |
+| 向量数据库 | ChromaDB | 轻量嵌入式，无需额外部署 |
+| 缓存 | Redis | Session 缓存、上下文缓存 |
+| 大模型 | Ollama | 本地 LLM 推理 |
+| Python | 3.11 | 稳定兼容 |
+
+## 项目结构
+
+```
+ai-chart-backend/
+├── app/
+│   ├── __init__.py
+│   ├── main.py                # FastAPI 应用入口
+│   ├── config.py              # 配置管理（环境变量、连接参数）
+│   ├── models/
+│   │   ├── __init__.py
+│   │   └── schemas.py         # Pydantic 请求/响应数据模型
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── llm_service.py     # Ollama 大模型调用服务
+│   │   ├── vector_service.py  # ChromaDB 向量数据库服务
+│   │   ├── redis_service.py   # Redis 缓存服务
+│   │   └── chat_service.py    # 对话核心逻辑 + Session 管理
+│   └── routers/
+│       ├── __init__.py
+│       └── chat.py            # 对话 API 路由（SSE 流式端点）
+├── requirements.txt           # Python 依赖清单
+├── .env.example               # 环境变量示例
+└── README.md
+```
+
+## 快速开始
+
+### 1. 安装依赖
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2. 配置环境变量
+
+复制 `.env.example` 为 `.env`，按需修改：
+
+```bash
+cp .env.example .env
+```
+
+### 3. 启动服务
+
+```bash
+uvicorn app.main:app --reload
+```
+
+服务启动后访问 `http://localhost:8000/docs` 查看 API 文档。
+
 ## 流程
 
 ```mermaid
